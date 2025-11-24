@@ -1,6 +1,3 @@
-Aqui está o código com uma quantidade reduzida de comentários, focando apenas no essencial.
-
-```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
