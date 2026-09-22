@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-// --- PARTE 1: ESTRUTURA DO GRAFO (Lista de Adjacência) ---
 
 // Estrutura de um nó da lista de vizinhos
 struct NoAdjacente {
@@ -37,8 +36,6 @@ void adicionarAresta(struct NoAdjacente** listas, int origem, int destino) {
     listas[destino] = novoNo;
 }
 
-
-// --- PARTE 2: ALGORITMO BFS (Busca em Largura) ---
 // A fila será implementada como um array simples dentro desta função.
 void buscaEmLargura(struct NoAdjacente** listas, int V, int verticeInicial, int verticeFinal) {
     bool* visitado = (bool*)malloc(V * sizeof(bool));
@@ -89,7 +86,6 @@ void buscaEmLargura(struct NoAdjacente** listas, int V, int verticeInicial, int 
         }
     }
 
-    // --- Reconstrução do caminho ---
     if (encontrou) {
         printf("\nCaminho mais curto encontrado!\n");
         printf("Caminho (Nó %d -> Nó %d): ", verticeInicial + 1, verticeFinal + 1);
@@ -119,7 +115,6 @@ void buscaEmLargura(struct NoAdjacente** listas, int V, int verticeInicial, int 
     free(fila);
 }
 
-// --- Função para liberar o grafo ---
 void liberarGrafo(struct NoAdjacente** listas, int V) {
     if (!listas) return;
     for (int i = 0; i < V; i++) {
@@ -134,11 +129,10 @@ void liberarGrafo(struct NoAdjacente** listas, int V) {
     free(listas);
 }
 
-// --- FUNÇÃO PRINCIPAL ---
 int main() {
     int totalVertices = 17;
     
-    // Aloca o array de ponteiros (o grafo)
+    // Aloca o array de ponteiros
     struct NoAdjacente** listasDeAdjacencia = 
         (struct NoAdjacente**)malloc(totalVertices * sizeof(struct NoAdjacente*));
 
@@ -173,15 +167,12 @@ int main() {
     adicionarAresta(listasDeAdjacencia, 14, 15);
     adicionarAresta(listasDeAdjacencia, 15, 16);
 
-    int inicio = 0;  // Nó 1
-    int fim = 16;    // Nó 17
+    int inicio = 0;  
+    int fim = 16;    
 
     printf("--- Resolvendo o Labirinto do Grafo ---\n");
-    
-    // Executa a busca
-    buscaEmLargura(listasDeAdjacencia, totalVertices, inicio, fim);
 
-    // Libera toda a memória alocada
+    buscaEmLargura(listasDeAdjacencia, totalVertices, inicio, fim);
     liberarGrafo(listasDeAdjacencia, totalVertices);
 
     return 0;
